@@ -64,7 +64,7 @@ jobs:
 
       - name: Enviar o relatório ao Code Scanning
         if: ${{ !cancelled() && env.PODE_ENVIAR == 'true' && hashFiles('gitleaks.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: gitleaks.sarif
           category: gitleaks
@@ -105,7 +105,7 @@ jobs:
 
       - name: Enviar o relatório ao Code Scanning
         if: ${{ !cancelled() && env.PODE_ENVIAR == 'true' && hashFiles('semgrep-filtrado.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: semgrep-filtrado.sarif
           category: semgrep
@@ -222,7 +222,7 @@ jobs:
           persist-credentials: false
 
       - name: Instalar o Node 22
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -317,7 +317,7 @@ jobs:
 
       - name: Enviar o relatório ao Code Scanning
         if: ${{ !cancelled() && env.PODE_ENVIAR == 'true' && hashFiles(format('trivy-{0}.sarif', matrix.servico)) != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: trivy-${{ matrix.servico }}.sarif
           category: trivy-${{ matrix.servico }}
@@ -395,7 +395,7 @@ jobs:
 
       # Sem senha: o login usa a identidade federada (OIDC) do environment "production".
       - name: Entrar na Azure
-        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
